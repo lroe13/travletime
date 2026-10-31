@@ -45,24 +45,6 @@ TaskManager.defineTask(LOCATION_TRACKING, async ({ data, error }) => {
     }
   }
 });
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${authToken}`,
-          },
-          body: JSON.stringify({
-            latitude: location.coords.latitude,
-            longitude: location.coords.longitude,
-            timestamp: new Date().toISOString(),
-            userId: await AsyncStorage.getItem('userID'),
-          }),
-        });
-        console.log('Position sent to server successfully');
-      } catch (err) {
-        console.error('Failed to send location to server:', err);
-      }
-    }
-  }
-});
 
 // Start tracking location
 export const startLocationTracking = async () => {
