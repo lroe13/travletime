@@ -35,6 +35,7 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)/tracking" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)/overviewHours" options={{ headerShown: false }} />
           <Stack.Screen name="(tabs)/dashboard" options={{ headerShown: false, gestureEnabled: false }} />
+          <Stack.Screen name="demo" options={{ headerShown: false }} />
           <Stack.Screen name="+not-found" />
         </Stack>
       </ThemeProvider>
