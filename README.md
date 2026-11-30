@@ -1,50 +1,44 @@
-# Welcome to your Expo app 👋
+# TravelTime
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+TravelTime turns public transport minutes into points. The Expo app brings ride tracking, trip history, and a points balance together in one place. The [FastAPI backend](https://github.com/lroe13/backend-traveltime) matches GPS observations to transit routes and records completed rides.
 
-## Get started
+![TravelTime demo showing a Vienna transit route, points balance, and recent rides](docs/traveltime-demo.png)
 
-1. Install dependencies
+## Try the demo
 
-   ```bash
-   npm install
-   ```
+Choose a Vienna route, start and finish a sample ride, then see the points and ride history update. The demo uses sample data and runs without an account, API, or location permission.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npm run web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open [localhost:8081/demo](http://localhost:8081/demo) or choose **Try the demo** on the welcome screen. If Expo selects another port, use the URL it prints.
 
-## Learn more
+## Run with the API
 
-To learn more about developing your project with Expo, look at the following resources:
+Start the [backend](https://github.com/lroe13/backend-traveltime#run-locally), then point Expo at it:
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```sh
+EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 npm run web
+```
 
-## Join the community
+For a physical device, use the computer's LAN address. Use a native development build via `npm run ios` or `npm run android` for background location. Start tracking in the app after signing in. Browser users can try the demo and use account features with the local API.
 
-Join our community of developers creating universal apps.
+## Project layout
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Path | Responsibility |
+| --- | --- |
+| `app/` | Expo Router screens and navigation |
+| `components/demo/` | Sample routes, ride simulation, and demo UI |
+| `lib/api/` | API configuration, requests, and session storage |
+| `lib/tracking/` | Native location permission and background task |
+
+## Checks
+
+```sh
+npm run check
+npm run build:web
+```
+
+The web build writes static files to `dist/`. Serve that directory with clean URL support and use `/demo` as the portfolio link.

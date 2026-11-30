@@ -1,97 +1,51 @@
-import { Button } from '@react-navigation/elements';
-import { useRouter } from 'expo-router';
-import React from 'react';
-import { Dimensions, StyleSheet, Text, View } from 'react-native';
-import { checkToken } from '../api';
+import { Link, useRouter } from 'expo-router';
+import { useEffect } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-const screenHeight = Dimensions.get('window').height;
-export default function Index() {
+import { checkToken } from '@/lib/api/client';
+
+export default function Welcome() {
   const router = useRouter();
-  
-  React.useEffect(() => {
-    const verifyToken = async () => {
-      const tokenValid = await checkToken();
-      if (tokenValid === true) {
-        router.push('/(tabs)/dashboard');
-      }
-    };
-    verifyToken();
+
+  useEffect(() => {
+    let active = true;
+    checkToken().then(valid => {
+      if (active && valid) router.replace('/(tabs)/dashboard');
+    });
+    return () => { active = false; };
   }, [router]);
+
   return (
-    <View style={style.container}>
-      <View style={style.boxForground}> 
-        <Text style={style.welcomeText}>Don&apos;t waste time</Text>
-        <Text style={style.bottomText}>Earn points whilest being on any means of public transport </Text>
-        <Button style={style.continueButton} onPress={() => router.push('/(tabs)/register')}>
-          Continue
-        </Button>
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.content}>
+        <Text style={styles.brand}>TravelTime</Text>
+        <Text accessibilityRole="header" style={styles.title}>Make your commute count.</Text>
+        <Text style={styles.description}>
+          Record public transport journeys and earn points as you ride.
+        </Text>
+        <Link href="/demo" asChild>
+          <Pressable accessibilityRole="link" style={styles.primary}>
+            <Text style={styles.primaryLabel}>Try the demo</Text>
+          </Pressable>
+        </Link>
+        <View style={styles.links}>
+          <Link href="/(tabs)/login" style={styles.link}>Sign in</Link>
+          <Link href="/(tabs)/register" style={styles.link}>Create account</Link>
+        </View>
       </View>
-
-    </View>
-  )
+    </SafeAreaView>
+  );
 }
 
-
-const style = StyleSheet.create({
-  boxForground:{
-    color: 'white',
-    width: '100%',
-    height: screenHeight / 2.3,
-    zIndex: 0,
-    bottom: 0,
-    position: 'absolute',
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    backgroundColor:  '#ffffff'
-  },
-  container: {
-    flex: 1, 
-    flexDirection: 'column',
-    color: 'white',
-    backgroundColor: '#38828f',
-    justifyContent: 'flex-start'
-  },
-  welcomeText:
-  {
-    color: 'black',
-    alignSelf: 'auto',
-    paddingTop: screenHeight / 14,
-    marginRight: 28,
-    marginLeft: 28,
-    fontSize: 28,
-    fontWeight: '900'
-    
-  },
-  bottomText:
-  {
-    marginLeft: 28,
-    marginRight: 28,
-    color: 'gray',
-    alignSelf: 'auto',
-    fontSize: 14,
-    fontWeight: '600'
-    
-  },
-  continueButton: {
-    width: 36 * 2,
-    height: 48 * 1.5,
-    borderTopRightRadius:18,
-    borderTopLeftRadius:18,
-    borderBottomLeftRadius:18,
-    borderBottomRightRadius:18,
-    position: 'absolute',
-    alignSelf: 'center',
-    top: screenHeight / 4,
-    fontSize: 48
-  },
-  arrowButton: {
-    alignSelf: 'center',
-    justifyContent: 'center',
-    position: 'absolute',
-    top: 16,
-    left: '-50%',
-    fontSize: 48,
-    color: 'black'
-  }
-}
-)
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: '#122b2d', alignItems: 'center', justifyContent: 'center' },
+  content: { width: '100%', maxWidth: 520, padding: 28, gap: 16 },
+  brand: { color: '#a6d3c8', fontSize: 18, fontWeight: '700' },
+  title: { color: '#fff', fontSize: 46, fontWeight: '800', lineHeight: 51 },
+  description: { color: '#cee0db', fontSize: 17, lineHeight: 25 },
+  primary: { marginTop: 12, backgroundColor: '#a6d3c8', padding: 16, borderRadius: 10, alignItems: 'center' },
+  primaryLabel: { color: '#122b2d', fontSize: 16, fontWeight: '700' },
+  links: { flexDirection: 'row', justifyContent: 'center', gap: 24, padding: 10 },
+  link: { color: '#cff4e9', fontSize: 16, fontWeight: '600' },
+});

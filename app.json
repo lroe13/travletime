@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "travletime",
+    "name": "TravelTime",
     "slug": "travletime",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -12,10 +12,7 @@
       "supportsTablet": true,
       "infoPlist": {
         "UIBackgroundModes": [
-          "location",
-          "fetch",
-          "location",
-          "fetch"
+          "location"
         ]
       },
       "bundleIdentifier": "com.owohappy.travletime"
@@ -28,9 +25,6 @@
       "edgeToEdgeEnabled": true,
       "package": "com.owohappy.travletime",
       "permissions": [
-        "ACCESS_BACKGROUND_LOCATION",
-        "ACCESS_COARSE_LOCATION",
-        "ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_COARSE_LOCATION",
         "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.ACCESS_BACKGROUND_LOCATION",
@@ -58,10 +52,12 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "TravleTime needs your location to track work hours.",
-          "locationAlwaysPermission": "TravleTime needs background location access to track work hours when the app is closed.",
+          "locationAlwaysAndWhenInUsePermission": "Allow TravelTime to record your journey while tracking is active, including when the app is in the background.",
+          "locationAlwaysPermission": "Allow TravelTime to record your journey while tracking is active, including when the app is in the background.",
           "isAndroidBackgroundLocationEnabled": true,
-          "isIosBackgroundLocationEnabled": true
+          "isIosBackgroundLocationEnabled": true,
+          "locationWhenInUsePermission": "Allow TravelTime to use your location while journey tracking is active.",
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],
