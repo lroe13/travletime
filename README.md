@@ -1,6 +1,6 @@
 # TravelTime
 
-TravelTime turns public transport minutes into points. The Expo app brings ride tracking, trip history, and a points balance together in one place. The [FastAPI backend](https://github.com/lucasroeder13/backend-traveltime) matches GPS observations to transit routes and records completed rides.
+TravelTime turns public transport minutes into points. The Expo app brings ride tracking, trip history, and a points balance together in one place. The [FastAPI backend](https://github.com/lroe13/backend-traveltime) matches GPS observations to transit routes and records completed rides.
 
 ![TravelTime demo showing a Vienna transit route, points balance, and recent rides](docs/traveltime-demo.png)
 
@@ -17,7 +17,7 @@ Open [localhost:8081/demo](http://localhost:8081/demo) or choose **Try the demo*
 
 ## Run with the API
 
-Start the [backend](https://github.com/lucasroeder13/backend-traveltime#run-locally), then point Expo at it:
+Start the [backend](https://github.com/lroe13/backend-traveltime#run-locally), then point Expo at it:
 
 ```sh
 EXPO_PUBLIC_API_URL=http://127.0.0.1:8000 npm run web

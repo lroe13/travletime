@@ -3,13 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "description": "TravelTime companion app for public transport journeys and rewards.",
-  "homepage": "https://github.com/lucasroeder13/travletime#readme",
+  "homepage": "https://github.com/lroe13/travletime#readme",
   "bugs": {
-    "url": "https://github.com/lucasroeder13/travletime/issues"
+    "url": "https://github.com/lroe13/travletime/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lucasroeder13/travletime.git"
+    "url": "git+https://github.com/lroe13/travletime.git"
   },
   "license": "ISC",
   "type": "commonjs",
